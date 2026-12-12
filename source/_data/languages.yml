@@ -8,12 +8,15 @@ zh-CN:
     schedule: Schedule
 
   menu:
-    home: Home
-    archives: Archives
-    categories: Categories
-    tags: Tags
-    about: About
-    search: Search
+    home: 首页
+    categories: 分类
+    tags: 标签
+    archives: 归档
+    Resources: 资源
+    Projects: 项目
+    Friends: 友链
+    about: 关于
+    search: 搜索
     schedule: Schedule
     sitemap: Sitemap
     commonweal: Commonweal 404
@@ -116,6 +119,6 @@ zh-CN:
   symbols_count_time:
     count: Word count in article
     count_total: Word count total
-    time: Reading time
+    time: 阅读时长
     time_total: Reading time total
-    time_minutes: mins.
+    time_minutes: 分钟
