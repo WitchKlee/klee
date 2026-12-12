@@ -52,8 +52,8 @@ avatar:
 
 social:
   GitHub: https://github.com/WitchKlee || fab fa-github
-  E-Mail: mailto:juan2298758098@gmail.com || fa fa-envelope
-  RSS: /atom.xml || fa fa-rss
+  邮箱: mailto:juan2298758098@gmail.com || fa fa-envelope
+  RSS 订阅: /atom.xml || fa fa-rss
 
 toc:
   enable: true
