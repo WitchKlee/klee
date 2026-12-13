@@ -19,7 +19,7 @@
     "test:spacing": "node --test tools/format-spacing.test.mjs",
     "prepare": "simple-git-hooks",
     "server": "hexo server --config _config.yml,_config.local.yml --ip 127.0.0.1",
-    "verify": "node tools/verify-build.js"
+    "verify": "node tools/verify-build.js && node --test tools/next/performance.test.js"
   },
   "engines": {
     "node": ">=22.9.0"
@@ -50,9 +50,11 @@
     "hexo-server": "3.0.0",
     "hexo-symbols-count-time": "0.7.1",
     "hexo-theme-next": "8.28.0",
-    "katex": "0.18.1"
+    "katex": "0.18.1",
+    "parse5": "6.0.1"
   },
   "devDependencies": {
+    "jsdom": "19.0.0",
     "mdast-util-from-markdown": "2.0.3",
     "pangu": "8.0.0",
     "sharp": "0.35.3",

@@ -1,4 +1,31 @@
 <script>
+  // This runs as the document is parsed, even if the deferred theme bundle fails.
+  (() => {
+    // Collapse the mobile navigation only once its toggle works.
+    const toggle = document.querySelector('.site-nav-toggle .toggle');
+    const siteNav = document.querySelector('.site-nav');
+    if (toggle && siteNav) {
+      siteNav.id ||= 'site-navigation';
+      toggle.tabIndex = 0;
+      toggle.setAttribute('aria-controls', siteNav.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', () => {
+        siteNav.style.setProperty('--scroll-height', siteNav.scrollHeight + 'px');
+        const expanded = document.body.classList.toggle('site-nav-on');
+        toggle.classList.toggle('toggle-close', expanded);
+        toggle.setAttribute('aria-expanded', String(expanded));
+      });
+      toggle.addEventListener('keydown', event => {
+        if (event.isComposing || event.keyCode === 229) return;
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        toggle.click();
+      });
+      document.body.classList.add('site-nav-ready');
+    }
+  })();
+</script>
+<script>
   document.addEventListener('page:loaded', () => {
     setTimeout(() => {
       if (typeof Fancybox === 'undefined') return;

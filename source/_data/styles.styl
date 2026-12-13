@@ -111,3 +111,79 @@
   content: '|';
   margin: 0 .5em;
 }
+
+// NexT defaults to hidden until the last animation completes. Paint first.
+.use-motion .column,
+.use-motion .site-brand-container .toggle,
+.use-motion .footer,
+.use-motion .site-title,
+.use-motion .site-subtitle,
+.use-motion .custom-logo-image {
+  opacity: 1;
+}
+.use-motion .site-title,
+.use-motion .site-subtitle,
+.use-motion .custom-logo-image {
+  top: auto;
+}
+.use-motion .menu-item,
+.use-motion .post-block,
+.use-motion .pagination,
+.use-motion .comments,
+.use-motion .post-header,
+.use-motion .post-body,
+.use-motion .collection-header {
+  visibility: inherit;
+}
+@media (max-width: 767px) {
+  body:not(.site-nav-ready) .site-nav {
+    height: auto;
+    transition: none;
+    visibility: visible;
+  }
+  body:not(.site-nav-ready) .site-nav-toggle,
+  body:not(.site-nav-ready) .site-nav-right {
+    display: none;
+  }
+}
+
+// Visibility must change synchronously for focus during the opening gesture.
+.search-active .search-pop-overlay {
+  transition: background .4s;
+}
+
+@css {
+/* Content is always readable, regardless of when NexT starts its motion. */
+@keyframes readable-fade {
+  from { opacity: 0.98; }
+  to { opacity: 1; }
+}
+@keyframes readable-drop {
+  from { opacity: 0.98; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes readable-slide {
+  from { opacity: 0.98; transform: translateX(-3px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .use-motion .animated:is(.post-block, .post-body, .pagination, .comments) {
+    animation-name: readable-fade;
+  }
+  .use-motion .animated:is(.menu-item, .post-header) {
+    animation-name: readable-drop;
+  }
+  .use-motion .animated.collection-header {
+    animation-name: readable-slide;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .use-motion .site-nav .animated,
+  .use-motion .animated:is(.post-block, .post-body, .post-header, .collection-header, .pagination, .comments) {
+    animation: none;
+  }
+  .site-nav, .search-popup, .search-pop-overlay, .search-active .search-pop-overlay {
+    transition: none;
+  }
+}
+}
