@@ -57,7 +57,7 @@ social:
 
 toc:
   enable: true
-  number: false
+  number: true
   wrap: true
   expand_all: true
   max_depth: 6

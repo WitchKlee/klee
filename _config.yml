@@ -146,7 +146,7 @@ githubEmojis:
   styles:
   customEmojis:
 
-# Search
+    # Search
 search:
   path: search.xml
   field: post
