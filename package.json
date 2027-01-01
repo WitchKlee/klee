@@ -49,15 +49,15 @@
     "hexo-renderer-stylus": "3.0.1",
     "hexo-server": "3.0.0",
     "hexo-symbols-count-time": "0.7.1",
-    "hexo-theme-next": "8.28.0",
-    "katex": "0.18.1",
-    "parse5": "6.0.1"
+    "hexo-theme-next": "8.29.1",
+    "katex": "0.19.4",
+    "parse5": "8.1.1"
   },
   "devDependencies": {
-    "jsdom": "19.0.0",
-    "mdast-util-from-markdown": "2.0.3",
-    "pangu": "8.0.0",
-    "sharp": "0.35.3",
-    "simple-git-hooks": "2.13.1"
+    "jsdom": "31.3.0",
+    "mdast-util-from-markdown": "2.1.0",
+    "pangu": "11.0.0",
+    "sharp": "0.35.6",
+    "simple-git-hooks": "2.14.0"
   }
 }
